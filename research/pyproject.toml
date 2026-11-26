@@ -1,0 +1,7 @@
+[project]
+name = "graph-entity-resolution-research"
+version = "0.1.0"
+description = "Research and experiments on the topic of graph entity resolution"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
