@@ -1,0 +1,30 @@
+%% Настройки
+\documentclass[utf8x]{styles/G7-32}
+\usepackage[T2A]{fontenc}
+\usepackage[russian]{babel}
+
+\input{settings/preamble.inc}
+\input{settings/listings.inc}
+
+
+\begin{document}
+
+\frontmatter % выключает нумерацию ВСЕГО; здесь начинаются ненумерованные главы: реферат, введение, глоссарий, сокращения и прочее.
+
+\include{chapters/00-title}
+\tableofcontents
+\include{chapters/01-intro}
+
+\mainmatter % это включает нумерацию глав и секций в документе ниже
+
+\backmatter %% Здесь заканчивается нумерованная часть документа и начинаются ссылки и заключение
+
+% \include{chapters/99-biblio}
+
+% начало приложения
+% \appendix
+
+% \include{chapters/60-appendix1}
+% \include{chapters/61-appendix2}
+
+\end{document}
