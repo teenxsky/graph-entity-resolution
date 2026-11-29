@@ -1,0 +1,10 @@
+[doc]
+name = "graph-entity-resolution"
+bundle = "https://data1b.fullyjustified.net/tlextras-2022.0r0.tar"
+
+[[output]]
+name = "thesis"
+type = "pdf"
+inputs = ["main.tex"]
+synctex = true
+shell_escape = false
