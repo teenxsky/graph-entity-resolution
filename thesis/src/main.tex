@@ -1,28 +1,28 @@
-%% Настройки
+%% =============== Project Settings ===============
 \documentclass[utf8x]{styles/G7-32}
 
 \input{settings/preamble.inc}
 \input{settings/listings.inc}
 
 
+%% =============== Contents ===============
 \begin{document}
 
-\frontmatter % выключает нумерацию ВСЕГО; здесь начинаются ненумерованные главы: реферат, введение, глоссарий, сокращения и прочее.
+\frontmatter
 
 \include{chapters/00-title}
 \tableofcontents
 \include{chapters/01-intro}
 
-\mainmatter % это включает нумерацию глав и секций в документе ниже
+\mainmatter
 
-\backmatter %% Здесь заканчивается нумерованная часть документа и начинаются ссылки и заключение
+\backmatter
 
 % TODO: подключить после добавления записей в bibliography.bib и ссылок в тексте
 % \input{chapters/99-biblio}
 
-% начало приложения
+% TODO: раскомментировать при подключении приложения
 % \appendix
-
 % \include{chapters/60-appendix1}
 % \include{chapters/61-appendix2}
 
