@@ -271,9 +271,24 @@
   \setmainlanguage[spelling=modern]{russian}
   \setotherlanguage{english}
   \defaultfontfeatures{Mapping=tex-text}
-  \setmainfont{CMU Serif}
-  \setsansfont{CMU Sans Serif}
-  \setmonofont{CMU Typewriter Text}
+  \setmainfont{cmunrm.otf}[
+    Path=fonts/,
+    BoldFont=cmunbx.otf,
+    ItalicFont=cmunti.otf,
+    BoldItalicFont=cmunbi.otf
+  ]
+  \setsansfont{cmunss.otf}[
+    Path=fonts/,
+    BoldFont=cmunsx.otf,
+    ItalicFont=cmunsi.otf,
+    BoldItalicFont=cmunso.otf
+  ]
+  \setmonofont{cmuntt.otf}[
+    Path=fonts/,
+    BoldFont=cmuntb.otf,
+    ItalicFont=cmunit.otf,
+    BoldItalicFont=cmuntx.otf
+  ]
 \fi
 \RequirePackage{flafter}
 
@@ -526,9 +541,11 @@
  \chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}%
  \list{\@biblabel{\@arabic\c@enumiv}}%
       {\settowidth\labelwidth{\@biblabel{#1}}%
-       \leftmargin\labelwidth
-       \advance\leftmargin\labelsep
        \@openbib@code
+       % ГОСТ 7.32-2017, п. 6.16: номер начинается с абзацного отступа.
+       \leftmargin\z@
+       \itemindent\dimexpr\parindent+\labelwidth+\labelsep\relax
+       \def\makelabel##1{##1\hfil}%
        \usecounter{enumiv}%
        \let\p@enumiv\@empty
        \renewcommand\theenumiv{\@arabic\c@enumiv}}%
@@ -545,7 +562,7 @@
 
 % Точки после номеров в библиографии. Несовместимо с natbib! -- Коротков И.
 %\makeatletter
-\renewcommand*{\@biblabel}[1]{\hfill#1.}
+\renewcommand*{\@biblabel}[1]{#1.}
 %\makeatother
 
 %индекс
